@@ -1,0 +1,40 @@
+{
+  "eos_id": "eos43at",
+  "slug": "molgrad-herg",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "status": "extracted",
+  "caveat": "The authors' ready-made table (data_herg.pt, 9,984 molecules) did not train these weights: it counts censored values such as > 10 uM as exact. This file has the 6,993 molecules with an exact IC50, rebuilt from the authors' raw files. It mixes binding and patch clamp assays.",
+  "licence_note": "CC BY 4.0 is the licence of the article that describes hERGdb (Sato et al. 2018), as in the October 2026 record. The copy used here comes from the authors' ETH Zurich deposit, which is CC BY-NC-ND 4.0. hERGdb combines RIKEN measurements with records from ChEMBL and PubChem, which have their own terms.",
+  "label_origin": "measured",
+  "negatives": "none",
+  "training_subset": "full",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "pic50",
+      "status": "extracted",
+      "file": "data/pic50.csv",
+      "n_rows": 6993,
+      "label_type": "continuous",
+      "label_rule": "pIC50, -log10(IC50 in mol/L), for inhibition of hERG; mean of the distinct values of each molecule",
+      "n_excluded": 0,
+      "n_dropped": 13888,
+      "n_unparseable_smiles": 0,
+      "source": "https://www.research-collection.ethz.ch/bitstreams/aa9b9735-2355-4cb9-9597-4d00c85c2a17/download",
+      "source_key": "data.tar.gz, files data/herg/part1.tsv to part26.tsv: columns Canonical_smiles and Value, rows with Value_type IC50, Unit nM and Relation =",
+      "dataset_url": "https://doi.org/10.3929/ethz-b-000501185",
+      "data_license": "CC-BY-4.0",
+      "data_license_source": "https://doi.org/10.1371/journal.pone.0199348",
+      "data_license_basis": "paper-license",
+      "confidence": "high",
+      "evidence": "The checkpoint is identical to models/herg_noHs.pt in the authors' deposit (MD5 e21b592e68dec2436ca42b75b70f6d64), dated 11 August 2020 in the archive. The script of that day keeps only = records (https://github.com/josejimenezluna/molgrad/blob/5ad1e35143ee4cb3a0622f7a14dcc0165827ce0c/molexplain/clean_data.py). The weights fit the molecules with only = records (RMSE 0.50, R 0.84) and not the 2,991 molecules without one (RMSE 1.13, R 0.19), where cross-validation models that never saw the molecule do better (RMSE 0.89).",
+      "note": "The authors did not publish this exact table. It was rebuilt with their steps from their 26 hERGdb files, in the order of the archive. The same steps without the filter on = give their data_herg.pt exactly (9,984 of 9,984 rows, same order and values). Of 24,312 source rows, 11,128 are IC50 values in nM with the relation =; removing repeats leaves 10,424 distinct values, averaged to 6,993 molecules; n_dropped does not count the 3,431 values that were averaged. That all 6,993 rows were used is inferred: the script could hold out a random 20%, but those rows show no larger error in any of the 5 file orders tried. The authors' later 10-fold cross-validation used the 9,984-row table and other weights. The network was trained on InChI made from these SMILES. 19 values are below pIC50 2, as in the source. 68 of the 11,128 records are from hamster or guinea pig."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
